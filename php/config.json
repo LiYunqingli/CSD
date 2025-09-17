@@ -1,11 +1,10 @@
 {
-    "TokenPublicKey": "Lihuarong5887",
     "TokenExpirationTime": "7",
     "MySqlConnect": {
         "host": "127.0.0.1",
         "username": "root",
         "password": "Lihuarong5887",
-        "database": "expressDD",
+        "database": "CSD",
         "port": 3306
     }
 }
