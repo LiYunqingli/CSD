@@ -1,7 +1,7 @@
 {
-    "TokenExpirationTime": "7",
+    "BeginDate": "2025-09-01",
     "MySqlConnect": {
-        "host": "127.0.0.1",
+        "host": "1Panel-mysql-mk1n",
         "username": "root",
         "password": "Lihuarong5887",
         "database": "CSD",
