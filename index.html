@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>我的课程表</title>
     <link rel="stylesheet" href="./css/all.min.css">
+    <link rel="stylesheet" href="./css/message-box.css">
     <style>
         * {
             margin: 0;
@@ -252,6 +253,7 @@
         }
 
         .debug-panel {
+            display: none;
             position: fixed;
             bottom: 0;
             left: 0;
@@ -427,6 +429,7 @@
         }
     </style>
     <script src="./js/lib.js"></script>
+    <script src="./js/showMessage.js"></script>
 </head>
 
 <body>
@@ -511,7 +514,7 @@
                         getNowData();
                     } else {
                         console.error(result.msg);
-                        showError("获取课程时间失败");
+                        top.showMessage("获取课程时间失败", 3000, 'red');
                     }
                 }
             };
@@ -531,7 +534,7 @@
                         initApp();
                     } else {
                         console.error(result.msg);
-                        showError("获取课程数据失败");
+                        top.showMessage("获取课程数据失败", 3000, 'red');
                     }
                 }
             };
@@ -543,6 +546,7 @@
             renderCourseList();
             updateInterval = setInterval(updateDisplay, 1000);
             updateDisplay();
+            top.showMessage("本站由'lihuarong.cn'提供服务", 5000);
         }
 
         // 更新显示
@@ -772,6 +776,14 @@
         function showError(message) {
             const statusTitle = document.getElementById('statusTitle');
             statusTitle.innerHTML = `<i class="fas fa-exclamation-circle status-icon"></i>${message}`;
+        }
+
+        function showDebug() {
+            document.getElementById("debug-panel").style.display = "block";
+        }
+
+        function hideDebug() {
+            document.getElementById("debug-panel").style.display = "none";
         }
     </script>
 </body>
