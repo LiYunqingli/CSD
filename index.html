@@ -1,11 +1,655 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>我的课程表</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 0;
+            margin: 0;
+            font-size: 14px;
+        }
+
+        .container {
+            max-width: 100%;
+            padding: 15px;
+        }
+
+        header {
+            text-align: center;
+            padding: 20px 0;
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .app-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .app-subtitle {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        .current-time {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 15px;
+            margin: 15px 0;
+            text-align: center;
+            color: white;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .time-display {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin: 5px 0;
+            letter-spacing: 1px;
+        }
+
+        .date-display {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        .status-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .status-title {
+            font-size: 1.2rem;
+            color: #3498db;
+            margin-bottom: 15px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .status-icon {
+            margin-right: 10px;
+            font-size: 1.4rem;
+        }
+
+        .countdown {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #e74c3c;
+            margin: 15px 0;
+            padding: 10px;
+            background: #f9f9f9;
+            border-radius: 10px;
+        }
+
+        .course-info {
+            text-align: left;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px dashed #eee;
+        }
+
+        .course-name {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #2c3e50;
+        }
+
+        .course-detail {
+            color: #7f8c8d;
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .detail-icon {
+            margin-right: 8px;
+            color: #3498db;
+            width: 20px;
+        }
+
+        .section-title {
+            font-size: 1.1rem;
+            margin: 25px 0 15px;
+            padding-left: 10px;
+            border-left: 4px solid white;
+            font-weight: 600;
+            color: white;
+        }
+
+        .course-list {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 80px;
+        }
+
+        .course-item {
+            padding: 15px;
+            border-bottom: 1px solid #f1f2f6;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .course-item:last-child {
+            border-bottom: none;
+        }
+
+        .course-time {
+            flex: 0 0 70px;
+            text-align: center;
+            font-weight: 600;
+            color: #3498db;
+            background: #f0f7ff;
+            padding: 8px 5px;
+            border-radius: 8px;
+        }
+
+        .time-id {
+            font-size: 0.8rem;
+            opacity: 0.7;
+        }
+
+        .course-content {
+            flex: 1;
+            padding-left: 15px;
+        }
+
+        .current-course {
+            background-color: #e8f4fd;
+            border-left: 4px solid #3498db;
+        }
+
+        .next-course {
+            background-color: #fff8e1;
+            border-left: 4px solid #f39c12;
+        }
+
+        .debug-panel {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            padding: 15px;
+            border-top: 1px solid #ddd;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+            z-index: 100;
+        }
+
+        .debug-title {
+            font-size: 1rem;
+            margin-bottom: 10px;
+            color: #e74c3c;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+        }
+
+        .debug-icon {
+            margin-right: 8px;
+        }
+
+        .time-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        input[type="time"] {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            margin-right: 10px;
+            font-size: 1rem;
+        }
+
+        button {
+            padding: 10px 15px;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        button:hover {
+            background: #2980b9;
+        }
+
+        #resetTimeBtn {
+            background: #e74c3c;
+        }
+
+        #resetTimeBtn:hover {
+            background: #c0392b;
+        }
+
+        .no-class {
+            text-align: center;
+            padding: 30px;
+            color: #7f8c8d;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+
+        .badge-current {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .badge-next {
+            background: #f39c12;
+            color: white;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 30px;
+            color: white;
+        }
+
+        .fa-spin {
+            animation: fa-spin 2s infinite linear;
+        }
+
+        @keyframes fa-spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+    <script src="./js/lib.js"></script>
 </head>
+
 <body>
-    
+    <div class="container">
+        <header>
+            <div class="app-title"><i class="fas fa-book"></i> 我的课程表</div>
+            <div class="app-subtitle">实时课程信息与倒计时</div>
+        </header>
+
+        <div class="current-time">
+            <div class="time-display" id="currentTime">--:--:--</div>
+            <div class="date-display" id="currentDate">-年-月-日 星期-</div>
+        </div>
+
+        <div class="status-card">
+            <div class="status-title">
+                <i class="fas fa-clock status-icon"></i>
+                <span id="statusTitle">正在获取课程信息...</span>
+            </div>
+            <div class="countdown" id="countdown">--:--:--</div>
+            <div class="course-info">
+                <div class="course-name" id="currentCourseName">--</div>
+                <div class="course-detail">
+                    <i class="far fa-clock detail-icon"></i>
+                    <span id="currentCourseTime">时间: --:-- - --:--</span>
+                </div>
+                <div class="course-detail">
+                    <i class="fas fa-map-marker-alt detail-icon"></i>
+                    <span id="currentCourseLocation">地点: --</span>
+                </div>
+                <div class="course-detail">
+                    <i class="fas fa-user detail-icon"></i>
+                    <span id="currentCourseTeacher">教师: --</span>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="section-title"><i class="fas fa-list"></i> 今日课程</h2>
+        <div class="course-list" id="courseList">
+            <div class="loading">
+                <i class="fas fa-spinner fa-spin"></i> 加载中...
+            </div>
+        </div>
+    </div>
+
+    <div class="debug-panel">
+        <div class="debug-title">
+            <i class="fas fa-tools debug-icon"></i>时间调试面板
+        </div>
+        <div class="time-controls">
+            <input type="time" id="debugTime" value="08:25">
+            <button id="setTimeBtn">设置时间</button>
+            <button id="resetTimeBtn">重置</button>
+        </div>
+    </div>
+
+    <script>
+        // 全局变量
+        let classTime = [];
+        let classData = [];
+        let simulatedTime = null;
+        let updateInterval = null;
+
+        // 初始化
+        document.addEventListener('DOMContentLoaded', function () {
+            // 获取课程时间数据
+            getClassTime();
+
+            // 设置调试事件监听
+            document.getElementById('setTimeBtn').addEventListener('click', setSimulatedTime);
+            document.getElementById('resetTimeBtn').addEventListener('click', resetTime);
+        });
+
+        // 获取课程作息表
+        function getClassTime() {
+            let xhr = new XMLHttpRequest();
+            xhr.open("GET", $HOST + "/getClassTime.php", true);
+            xhr.onreadystatechange = function () {
+                if (xhr.readyState == 4 && xhr.status == 200) {
+                    let result = JSON.parse(xhr.responseText);
+                    if (result.code == 200) {
+                        classTime = result.data;
+                        console.log(top.classTime);
+                        getNowData();
+                    } else {
+                        console.error(result.msg);
+                        showError("获取课程时间失败");
+                    }
+                }
+            };
+            xhr.send();
+
+        }
+
+        // 获取今天的所有课程
+        function getNowData() {
+            let xhr = new XMLHttpRequest();
+            xhr.open("GET", $HOST + "/getNowData.php?date=2025-09-19", true);
+            xhr.onreadystatechange = function () {
+                if (xhr.readyState == 4 && xhr.status == 200) {
+                    let result = JSON.parse(xhr.responseText);
+                    if (result.code == 200) {
+                        classData = result.data;
+                        initApp();
+                    } else {
+                        console.error(result.msg);
+                        showError("获取课程数据失败");
+                    }
+                }
+            };
+            xhr.send();
+        }
+
+        // 初始化应用
+        function initApp() {
+            renderCourseList();
+            updateInterval = setInterval(updateDisplay, 1000);
+            updateDisplay();
+        }
+
+        // 更新显示
+        function updateDisplay() {
+            const now = simulatedTime || new Date();
+            const currentTimeStr = formatTime(now);
+            const currentDateStr = formatDate(now);
+
+            // 更新时间和日期显示
+            document.getElementById('currentTime').textContent = currentTimeStr;
+            document.getElementById('currentDate').textContent = currentDateStr;
+
+            // 解析课程信息
+            const courses = parseCourses();
+
+            // 找到当前和下一节课
+            let currentCourse = null;
+            let nextCourse = null;
+
+            for (const course of courses) {
+                if (now >= course.startTime && now < course.endTime) {
+                    currentCourse = course;
+                } else if (now < course.startTime && !nextCourse) {
+                    nextCourse = course;
+                }
+            }
+
+            // 更新状态显示
+            updateStatusDisplay(currentCourse, nextCourse, now);
+        }
+
+        // 解析课程信息
+        function parseCourses() {
+            const courses = [];
+
+            for (const data of classData) {
+                const timeSlot = classTime.find(t => t.jid === data.jid);
+                if (!timeSlot) continue;
+
+                // 解析课程信息字符串
+                const parts = data.todayWeek.split('@◇');
+                const courseName = parts[0].trim();
+                const details = parts[1].split('◇');
+
+                const weeks = details[0];
+                const location = details[1];
+                const teacher = details[2];
+
+                // 创建课程开始和结束时间
+                const startTime = new Date();
+                const [startHour, startMinute] = timeSlot.a.split(':');
+                startTime.setHours(parseInt(startHour), parseInt(startMinute), 0);
+
+                const endTime = new Date();
+                const [endHour, endMinute] = timeSlot.b.split(':');
+                endTime.setHours(parseInt(endHour), parseInt(endMinute), 0);
+
+                // 如果是模拟时间，调整日期部分
+                if (simulatedTime) {
+                    startTime.setDate(simulatedTime.getDate());
+                    startTime.setMonth(simulatedTime.getMonth());
+                    startTime.setFullYear(simulatedTime.getFullYear());
+
+                    endTime.setDate(simulatedTime.getDate());
+                    endTime.setMonth(simulatedTime.getMonth());
+                    endTime.setFullYear(simulatedTime.getFullYear());
+                }
+
+                courses.push({
+                    jid: data.jid,
+                    name: courseName,
+                    weeks: weeks,
+                    location: location,
+                    teacher: teacher,
+                    startTime: startTime,
+                    endTime: endTime
+                });
+            }
+
+            // 按开始时间排序
+            courses.sort((a, b) => a.startTime - b.startTime);
+
+            return courses;
+        }
+
+        // 更新状态显示
+        function updateStatusDisplay(currentCourse, nextCourse, now) {
+            const statusTitle = document.getElementById('statusTitle');
+            const countdown = document.getElementById('countdown');
+            const courseName = document.getElementById('currentCourseName');
+            const courseTime = document.getElementById('currentCourseTime');
+            const courseLocation = document.getElementById('currentCourseLocation');
+            const courseTeacher = document.getElementById('currentCourseTeacher');
+
+            if (currentCourse) {
+                // 当前有课
+                const timeLeft = calculateTimeDifference(now, currentCourse.endTime);
+                statusTitle.innerHTML = '<i class="fas fa-chalkboard-teacher status-icon"></i>正在上课, 距离下课';
+                countdown.textContent = formatCountdown(timeLeft);
+                courseName.textContent = currentCourse.name;
+                courseTime.textContent = `时间: ${formatTime(currentCourse.startTime)} - ${formatTime(currentCourse.endTime)}`;
+                courseLocation.textContent = `地点: ${currentCourse.location}`;
+                courseTeacher.textContent = `教师: ${currentCourse.teacher}`;
+            } else if (nextCourse) {
+                // 下一节课
+                const timeLeft = calculateTimeDifference(now, nextCourse.startTime);
+                statusTitle.innerHTML = '<i class="fas fa-forward status-icon"></i>距离下一节课';
+                countdown.textContent = formatCountdown(timeLeft);
+                courseName.textContent = nextCourse.name;
+                courseTime.textContent = `时间: ${formatTime(nextCourse.startTime)} - ${formatTime(nextCourse.endTime)}`;
+                courseLocation.textContent = `地点: ${nextCourse.location}`;
+                courseTeacher.textContent = `教师: ${nextCourse.teacher}`;
+            } else {
+                // 今日课程已结束
+                statusTitle.innerHTML = '<i class="fas fa-check-circle status-icon"></i>今日课程已结束';
+                countdown.textContent = '00:00:00';
+                courseName.textContent = '无更多课程';
+                courseTime.textContent = '时间: --:-- - --:--';
+                courseLocation.textContent = '地点: --';
+                courseTeacher.textContent = '教师: --';
+            }
+        }
+
+        // 渲染课程列表
+        function renderCourseList() {
+            const courseList = document.getElementById('courseList');
+            courseList.innerHTML = '';
+
+            const courses = parseCourses();
+            const now = simulatedTime || new Date();
+
+            if (courses.length === 0) {
+                courseList.innerHTML = '<div class="no-class">今日无课程</div>';
+                return;
+            }
+
+            let currentFound = false;
+            let nextFound = false;
+
+            for (const course of courses) {
+                const courseItem = document.createElement('div');
+                courseItem.className = 'course-item';
+
+                // 标记当前课程和下一节课
+                let badge = '';
+                if (now >= course.startTime && now < course.endTime) {
+                    courseItem.classList.add('current-course');
+                    badge = '<span class="status-badge badge-current">当前</span>';
+                    currentFound = true;
+                } else if (!currentFound && now < course.startTime && !nextFound) {
+                    courseItem.classList.add('next-course');
+                    badge = '<span class="status-badge badge-next">下一节</span>';
+                    nextFound = true;
+                }
+
+                courseItem.innerHTML = `
+                    <div class="course-time">
+                        ${formatTime(course.startTime).substr(0, 5)}
+                        <div class="time-id">第${course.jid}节</div>
+                    </div>
+                    <div class="course-content">
+                        <div class="course-name">${course.name} ${badge}</div>
+                        <div class="course-detail">
+                            <i class="fas fa-map-marker-alt detail-icon"></i>
+                            ${course.location} · ${course.teacher}
+                        </div>
+                    </div>
+                `;
+
+                courseList.appendChild(courseItem);
+            }
+        }
+
+        // 设置模拟时间
+        function setSimulatedTime() {
+            const timeString = document.getElementById('debugTime').value;
+            if (!timeString) return;
+
+            const [hours, minutes] = timeString.split(':');
+            const now = new Date();
+            now.setHours(parseInt(hours), parseInt(minutes), 0);
+
+            simulatedTime = now;
+            updateDisplay();
+            renderCourseList();
+        }
+
+        // 重置为真实时间
+        function resetTime() {
+            simulatedTime = null;
+            updateDisplay();
+            renderCourseList();
+        }
+
+        // 计算时间差（毫秒）
+        function calculateTimeDifference(from, to) {
+            return Math.max(0, to - from);
+        }
+
+        // 格式化倒计时显示
+        function formatCountdown(milliseconds) {
+            const totalSeconds = Math.floor(milliseconds / 1000);
+            const hours = Math.floor(totalSeconds / 3600);
+            const minutes = Math.floor((totalSeconds % 3600) / 60);
+            const seconds = totalSeconds % 60;
+
+            return `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        // 格式化时间显示
+        function formatTime(date) {
+            return `${date.getHours().toString().padStart(2, '0')}:${date.getMinutes().toString().padStart(2, '0')}:${date.getSeconds().toString().padStart(2, '0')}`;
+        }
+
+        // 格式化日期显示
+        function formatDate(date) {
+            const year = date.getFullYear();
+            const month = date.getMonth() + 1;
+            const day = date.getDate();
+            const weekDays = ['日', '一', '二', '三', '四', '五', '六'];
+            const weekDay = weekDays[date.getDay()];
+
+            return `${year}年${month}月${day}日 星期${weekDay}`;
+        }
+
+        // 显示错误信息
+        function showError(message) {
+            const statusTitle = document.getElementById('statusTitle');
+            statusTitle.innerHTML = `<i class="fas fa-exclamation-circle status-icon"></i>${message}`;
+        }
+    </script>
 </body>
+
 </html>
