@@ -620,7 +620,7 @@
                 <div class="modal-text" id="modalCourseWeeks">周次: --</div>
             </div>
 
-            <div class="modal-countdown" id="modalCountdown">--:--:--</div>
+            <!-- <div class="modal-countdown" id="modalCountdown">--:--:--</div> -->
 
             <div class="modal-status" id="modalStatus">状态信息</div>
         </div>
@@ -928,7 +928,7 @@
                 statusClass = 'status-finished';
             }
 
-            modalCountdown.textContent = formatCountdown(timeLeft);
+            // modalCountdown.textContent = formatCountdown(timeLeft);
             modalStatus.textContent = statusText;
             modalStatus.className = 'modal-status ' + statusClass;
 
@@ -997,6 +997,16 @@
         function showError(message) {
             const statusTitle = document.getElementById('statusTitle');
             statusTitle.innerHTML = `<i class="fas fa-exclamation-circle status-icon"></i>${message}`;
+        }
+
+        // 打开调试面板
+        function showDebug(){
+            document.querySelector(".debug-panel").style.display = "block";
+        }
+
+        // 关闭调试面板
+        function hideDebug(){
+            document.querySelector(".debug-panel").style.display = "none";
         }
     </script>
 </body>
