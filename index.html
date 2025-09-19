@@ -17,13 +17,13 @@
         }
 
         body {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
             color: #333;
             line-height: 1.6;
             min-height: 100vh;
             padding: 0;
             margin: 0;
-            font-size: 14px;
+            font-size: 13px;
             overflow-x: hidden;
         }
 
@@ -48,22 +48,22 @@
         header {
             text-align: center;
             padding: 15px 0;
-            color: white;
+            color: #2D3436;
             margin-bottom: 10px;
             position: relative;
         }
 
         .current-time {
-            background: rgba(255, 255, 255, 0.15);
+            background: rgba(255, 255, 255, 0.9);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
-            border-radius: 20px;
-            padding: 20px;
+            border-radius: 16px;
+            padding: 18px;
             margin: 15px 0;
             text-align: center;
-            color: white;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #2D3436;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.6);
             animation: slideUp 0.6s ease-out 0.2s both;
         }
 
@@ -80,26 +80,27 @@
         }
 
         .time-display {
-            font-size: 2.8rem;
+            font-size: 2.4rem;
             font-weight: 700;
             margin: 5px 0;
             letter-spacing: 1px;
-            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            color: #2D3436;
             font-variant-numeric: tabular-nums;
         }
 
         .date-display {
-            font-size: 1rem;
-            opacity: 0.9;
+            font-size: 0.9rem;
+            opacity: 0.8;
             font-weight: 500;
+            color: #636E72;
         }
 
         .status-card {
             background: rgba(255, 255, 255, 0.95);
-            border-radius: 20px;
-            padding: 25px;
+            border-radius: 16px;
+            padding: 20px;
             margin-bottom: 20px;
-            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
             text-align: center;
             animation: slideUp 0.6s ease-out 0.4s both;
             transform-origin: center;
@@ -111,9 +112,9 @@
         }
 
         .status-title {
-            font-size: 1.2rem;
-            color: #8A2BE2;
-            margin-bottom: 15px;
+            font-size: 1.1rem;
+            color: #6C5CE7;
+            margin-bottom: 12px;
             font-weight: 600;
             display: flex;
             align-items: center;
@@ -121,18 +122,18 @@
         }
 
         .status-icon {
-            margin-right: 10px;
-            font-size: 1.4rem;
+            margin-right: 8px;
+            font-size: 1.2rem;
         }
 
         .countdown {
-            font-size: 2.4rem;
+            font-size: 2rem;
             font-weight: 800;
             color: #FF6B6B;
-            margin: 15px 0;
-            padding: 15px;
+            margin: 12px 0;
+            padding: 12px;
             background: rgba(255, 107, 107, 0.08);
-            border-radius: 16px;
+            border-radius: 14px;
             font-variant-numeric: tabular-nums;
             transition: all 0.3s ease;
             animation: pulse 2s infinite;
@@ -154,62 +155,66 @@
 
         .course-info {
             text-align: left;
-            margin-top: 15px;
-            padding-top: 15px;
-            border-top: 1px dashed rgba(0, 0, 0, 0.1);
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px dashed rgba(0, 0, 0, 0.08);
             animation: fadeIn 0.8s ease-out 0.6s both;
         }
 
         .course-name {
-            font-size: 1.3rem;
+            font-size: 1.1rem;
             font-weight: 700;
-            margin-bottom: 10px;
+            margin-bottom: 8px;
             color: #2D3436;
-            line-height: 1.4;
+            line-height: 1.3;
         }
 
         .course-detail {
             color: #636E72;
-            margin-bottom: 8px;
-            font-size: 0.95rem;
+            margin-bottom: 6px;
+            font-size: 0.85rem;
             display: flex;
             align-items: center;
         }
 
         .detail-icon {
-            margin-right: 10px;
+            margin-right: 8px;
             color: #6C5CE7;
-            width: 20px;
-            font-size: 1.1rem;
+            width: 16px;
+            font-size: 0.95rem;
         }
 
         .section-title {
-            font-size: 1.1rem;
-            margin: 25px 0 15px;
-            padding-left: 10px;
-            border-left: 4px solid rgba(255, 255, 255, 0.7);
+            font-size: 1rem;
+            margin: 20px 0 12px;
+            padding-left: 8px;
+            border-left: 4px solid rgba(108, 92, 231, 0.5);
             font-weight: 600;
-            color: white;
-            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            color: #2D3436;
             animation: fadeIn 0.8s ease-out 0.8s both;
         }
 
         .course-list {
             background: white;
-            border-radius: 20px;
+            border-radius: 16px;
             overflow: hidden;
-            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
-            margin-bottom: 80px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+            margin-bottom: 70px;
             animation: slideUp 0.6s ease-out 1s both;
         }
 
         .course-item {
-            padding: 18px;
+            padding: 16px;
             border-bottom: 1px solid #f1f2f6;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            transition: transform 0.3s ease, background-color 0.3s ease;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .course-item:hover {
+            background-color: rgba(108, 92, 231, 0.05);
         }
 
         .course-item:active {
@@ -221,25 +226,25 @@
         }
 
         .course-time {
-            flex: 0 0 70px;
+            flex: 0 0 65px;
             text-align: center;
             font-weight: 700;
             color: #6C5CE7;
             background: rgba(108, 92, 231, 0.1);
-            padding: 10px 8px;
-            border-radius: 12px;
+            padding: 8px 6px;
+            border-radius: 10px;
             transition: all 0.3s ease;
         }
 
         .time-id {
-            font-size: 0.8rem;
+            font-size: 0.75rem;
             opacity: 0.7;
-            margin-top: 5px;
+            margin-top: 4px;
         }
 
         .course-content {
             flex: 1;
-            padding-left: 18px;
+            padding-left: 16px;
         }
 
         .current-course {
@@ -252,97 +257,20 @@
             border-left: 4px solid #F39C12;
         }
 
-        .debug-panel {
-            display: none;
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            background: white;
-            padding: 15px;
-            border-top: 1px solid #ddd;
-            box-shadow: 0 -5px 15px rgba(0, 0, 0, 0.1);
-            z-index: 100;
-            border-radius: 20px 20px 0 0;
-            animation: slideUp 0.5s ease-out;
-        }
-
-        .debug-title {
-            font-size: 1rem;
-            margin-bottom: 12px;
-            color: #E74C3C;
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-        }
-
-        .debug-icon {
-            margin-right: 8px;
-        }
-
-        .time-controls {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        input[type="time"] {
-            flex: 1;
-            padding: 12px;
-            border: 1px solid #ddd;
-            border-radius: 12px;
-            margin-right: 10px;
-            font-size: 1rem;
-            background: #f8f9fa;
-            transition: all 0.3s ease;
-        }
-
-        input[type="time"]:focus {
-            outline: none;
-            border-color: #6C5CE7;
-            box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.2);
-        }
-
-        button {
-            padding: 12px 16px;
-            background: #6C5CE7;
-            color: white;
-            border: none;
-            border-radius: 12px;
-            cursor: pointer;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 10px rgba(108, 92, 231, 0.3);
-        }
-
-        button:active {
-            transform: translateY(2px);
-            box-shadow: 0 2px 5px rgba(108, 92, 231, 0.3);
-        }
-
-        #resetTimeBtn {
-            background: #FF6B6B;
-            box-shadow: 0 4px 10px rgba(255, 107, 107, 0.3);
-        }
-
-        #resetTimeBtn:active {
-            box-shadow: 0 2px 5px rgba(255, 107, 107, 0.3);
-        }
-
         .no-class {
             text-align: center;
-            padding: 40px 30px;
+            padding: 35px 25px;
             color: #7f8c8d;
-            font-size: 1.1rem;
+            font-size: 1rem;
         }
 
         .status-badge {
             display: inline-block;
-            padding: 4px 10px;
-            border-radius: 20px;
-            font-size: 0.75rem;
+            padding: 3px 8px;
+            border-radius: 16px;
+            font-size: 0.7rem;
             font-weight: 600;
-            margin-left: 10px;
+            margin-left: 8px;
             animation: bounce 2s infinite;
         }
 
@@ -357,11 +285,11 @@
             }
 
             40% {
-                transform: translateY(-5px);
+                transform: translateY(-4px);
             }
 
             60% {
-                transform: translateY(-3px);
+                transform: translateY(-2px);
             }
         }
 
@@ -377,16 +305,16 @@
 
         .loading {
             text-align: center;
-            padding: 40px;
+            padding: 35px;
             color: #636E72;
-            font-size: 1.1rem;
+            font-size: 1rem;
         }
 
         .fa-spin {
             animation: fa-spin 2s infinite linear;
             color: #6C5CE7;
-            margin-bottom: 15px;
-            font-size: 2rem;
+            margin-bottom: 12px;
+            font-size: 1.8rem;
         }
 
         @keyframes fa-spin {
@@ -427,21 +355,202 @@
             opacity: .3;
             transition: 0s;
         }
-        
-        .footer{
+
+        .footer {
             position: fixed;
             bottom: 0;
             width: 100%;
-            /* background-color: ; */
-            /* 使用毛玻璃 */
+            background-color: rgba(255, 255, 255, 0.9);
             backdrop-filter: blur(10px);
-            color: #000;
+            -webkit-backdrop-filter: blur(10px);
+            color: #636E72;
             padding: 10px 0;
-        }
-        .footer-content{
             text-align: center;
-            font-size: 0.8rem;
-            color: #000;
+            font-size: 0.75rem;
+            z-index: 10;
+            box-shadow: 0 -5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        /* 模态框样式 */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .modal-content {
+            background-color: white;
+            border-radius: 16px;
+            width: 85%;
+            max-width: 400px;
+            padding: 25px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            position: relative;
+            animation: slideUp 0.4s ease-out;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 1.5rem;
+            color: #636E72;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .close-modal:hover {
+            color: #2D3436;
+        }
+
+        .modal-title {
+            font-size: 1.3rem;
+            color: #2D3436;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .modal-detail {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .modal-icon {
+            margin-right: 12px;
+            color: #6C5CE7;
+            font-size: 1.1rem;
+            width: 20px;
+            flex-shrink: 0;
+        }
+
+        .modal-text {
+            color: #2D3436;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .modal-countdown {
+            text-align: center;
+            margin: 20px 0;
+            padding: 15px;
+            background: rgba(108, 92, 231, 0.08);
+            border-radius: 14px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #6C5CE7;
+            animation: pulse 2s infinite;
+        }
+
+        .modal-status {
+            text-align: center;
+            padding: 10px;
+            border-radius: 12px;
+            font-weight: 600;
+            margin-top: 15px;
+        }
+
+        .status-upcoming {
+            background: rgba(243, 156, 18, 0.1);
+            color: #F39C12;
+        }
+
+        .status-ongoing {
+            background: rgba(52, 152, 219, 0.1);
+            color: #3498DB;
+        }
+
+        .status-finished {
+            background: rgba(231, 76, 60, 0.1);
+            color: #E74C3C;
+        }
+
+        /* 调试面板样式 */
+        .debug-panel {
+            display: none;
+            position: fixed;
+            bottom: 70px;
+            left: 0;
+            right: 0;
+            background: white;
+            padding: 15px;
+            border-top: 1px solid #ddd;
+            box-shadow: 0 -5px 15px rgba(0, 0, 0, 0.1);
+            z-index: 100;
+            border-radius: 16px 16px 0 0;
+            animation: slideUp 0.5s ease-out;
+        }
+
+        .debug-title {
+            font-size: 0.95rem;
+            margin-bottom: 12px;
+            color: #E74C3C;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+        }
+
+        .debug-icon {
+            margin-right: 8px;
+        }
+
+        .time-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        input[type="time"] {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            margin-right: 10px;
+            font-size: 0.9rem;
+            background: #f8f9fa;
+            transition: all 0.3s ease;
+        }
+
+        input[type="time"]:focus {
+            outline: none;
+            border-color: #6C5CE7;
+            box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.2);
+        }
+
+        button {
+            padding: 10px 14px;
+            background: #6C5CE7;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(108, 92, 231, 0.2);
+            font-size: 0.85rem;
+        }
+
+        button:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 5px rgba(108, 92, 231, 0.2);
+        }
+
+        #resetTimeBtn {
+            background: #FF6B6B;
+            box-shadow: 0 4px 10px rgba(255, 107, 107, 0.2);
+        }
+
+        #resetTimeBtn:active {
+            box-shadow: 0 2px 5px rgba(255, 107, 107, 0.2);
         }
     </style>
     <script src="./js/lib.js"></script>
@@ -485,6 +594,38 @@
         </div>
     </div>
 
+    <!-- 课程详情模态框 -->
+    <div class="modal" id="courseModal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeModal">&times;</span>
+            <h3 class="modal-title" id="modalCourseName">课程名称</h3>
+
+            <div class="modal-detail">
+                <i class="far fa-clock modal-icon"></i>
+                <div class="modal-text" id="modalCourseTime">时间: --:-- - --:--</div>
+            </div>
+
+            <div class="modal-detail">
+                <i class="fas fa-map-marker-alt modal-icon"></i>
+                <div class="modal-text" id="modalCourseLocation">地点: --</div>
+            </div>
+
+            <div class="modal-detail">
+                <i class="fas fa-user modal-icon"></i>
+                <div class="modal-text" id="modalCourseTeacher">教师: --</div>
+            </div>
+
+            <div class="modal-detail">
+                <i class="fas fa-calendar modal-icon"></i>
+                <div class="modal-text" id="modalCourseWeeks">周次: --</div>
+            </div>
+
+            <div class="modal-countdown" id="modalCountdown">--:--:--</div>
+
+            <div class="modal-status" id="modalStatus">状态信息</div>
+        </div>
+    </div>
+
     <div class="debug-panel">
         <div class="debug-title">
             <i class="fas fa-tools debug-icon"></i>时间调试面板
@@ -517,6 +658,14 @@
             // 设置调试事件监听
             document.getElementById('setTimeBtn').addEventListener('click', setSimulatedTime);
             document.getElementById('resetTimeBtn').addEventListener('click', resetTime);
+
+            // 设置模态框事件监听
+            document.getElementById('closeModal').addEventListener('click', closeModal);
+
+            // 点击模态框外部关闭
+            document.getElementById('courseModal').addEventListener('click', function (e) {
+                if (e.target === this) closeModal();
+            });
         });
 
         // 获取课程作息表
@@ -537,7 +686,6 @@
                 }
             };
             xhr.send();
-
         }
 
         // 获取今天的所有课程
@@ -564,7 +712,6 @@
             renderCourseList();
             updateInterval = setInterval(updateDisplay, 1000);
             updateDisplay();
-            top.showMessage("本站由'lihuarong.cn'提供服务", 5000);
         }
 
         // 更新显示
@@ -734,8 +881,64 @@
                     </div>
                 `;
 
+                // 添加点击事件
+                courseItem.addEventListener('click', () => {
+                    showCourseDetails(course, now);
+                });
+
                 courseList.appendChild(courseItem);
             }
+        }
+
+        // 显示课程详情
+        function showCourseDetails(course, now) {
+            const modal = document.getElementById('courseModal');
+            const modalCourseName = document.getElementById('modalCourseName');
+            const modalCourseTime = document.getElementById('modalCourseTime');
+            const modalCourseLocation = document.getElementById('modalCourseLocation');
+            const modalCourseTeacher = document.getElementById('modalCourseTeacher');
+            const modalCourseWeeks = document.getElementById('modalCourseWeeks');
+            const modalCountdown = document.getElementById('modalCountdown');
+            const modalStatus = document.getElementById('modalStatus');
+
+            // 更新模态框内容
+            modalCourseName.textContent = course.name;
+            modalCourseTime.textContent = `时间: ${formatTime(course.startTime)} - ${formatTime(course.endTime)}`;
+            modalCourseLocation.textContent = `地点: ${course.location}`;
+            modalCourseTeacher.textContent = `教师: ${course.teacher}`;
+            modalCourseWeeks.textContent = `周次: ${course.weeks}`;
+
+            // 计算倒计时和状态
+            let timeLeft, statusText, statusClass;
+
+            if (now >= course.startTime && now < course.endTime) {
+                // 课程正在进行中
+                timeLeft = calculateTimeDifference(now, course.endTime);
+                statusText = '正在上课';
+                statusClass = 'status-ongoing';
+            } else if (now < course.startTime) {
+                // 课程还未开始
+                timeLeft = calculateTimeDifference(now, course.startTime);
+                statusText = '尚未开始';
+                statusClass = 'status-upcoming';
+            } else {
+                // 课程已结束
+                timeLeft = 0;
+                statusText = '已结束';
+                statusClass = 'status-finished';
+            }
+
+            modalCountdown.textContent = formatCountdown(timeLeft);
+            modalStatus.textContent = statusText;
+            modalStatus.className = 'modal-status ' + statusClass;
+
+            // 显示模态框
+            modal.style.display = 'flex';
+        }
+
+        // 关闭模态框
+        function closeModal() {
+            document.getElementById('courseModal').style.display = 'none';
         }
 
         // 设置模拟时间
@@ -794,14 +997,6 @@
         function showError(message) {
             const statusTitle = document.getElementById('statusTitle');
             statusTitle.innerHTML = `<i class="fas fa-exclamation-circle status-icon"></i>${message}`;
-        }
-
-        function showDebug() {
-            document.querySelector(".debug-panel").style.display = "block";
-        }
-
-        function hideDebug() {
-            document.querySelector(".debug-panel").style.display = "none";
         }
     </script>
 </body>
