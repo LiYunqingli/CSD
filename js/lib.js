@@ -81,3 +81,47 @@ function removeAllUrlParams(replace = true) {
 
     console.log('已移除所有URL参数:', newUrl);
 }
+
+// 写一个方法，生成随机的6位字符串，包含字母和数字
+function generateRandomString(length = 6) {
+    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+    let result = '';
+    for (let i = 0; i < length; i++) {
+        const randomIndex = Math.floor(Math.random() * chars.length);
+        result += chars[randomIndex];
+    }
+    return result;
+}
+
+
+function checkDevelop(){
+    // 检查localstorage中是否有"develop"字段，且值为"true"
+    const isDevelop = localStorage.getItem("develop") === "true";
+    if (isDevelop) {
+        console.log("当前处于开发模式");
+    } else {
+        console.log("当前处于生产模式");
+        checkUser();
+    }
+}
+checkDevelop();
+function checkUser(){
+    // 检查localstorage中是否有"user"字段，且值不为空
+    const user = localStorage.getItem("user");
+    if (user) {
+        console.log("用户已登录:", user);
+        sendAjax(user);
+    } else {
+        let _str = generateRandomString(12);
+        localStorage.setItem("user", _str);
+        sendAjax("new$" + _str);
+    }
+}
+
+// 发送唯一标识符到服务器
+function sendAjax(_str){
+    const xhr = new XMLHttpRequest();
+    xhr.open("POST", $HOST + "/log.php", true);
+    xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+    xhr.send("_str=" + encodeURIComponent(_str));
+}
