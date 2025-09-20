@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="i, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>我的课程表</title>
     <link rel="stylesheet" href="./css/all.min.css">
     <link rel="stylesheet" href="./css/message-box.css">
@@ -691,7 +691,7 @@
         // 获取今天的所有课程
         function getNowData() {
             let xhr = new XMLHttpRequest();
-            xhr.open("GET", $HOST + "/getNowData.php?date=2025-09-19", true);
+            xhr.open("GET", $HOST + "/getNowData.php", true);
             xhr.onreadystatechange = function () {
                 if (xhr.readyState == 4 && xhr.status == 200) {
                     let result = JSON.parse(xhr.responseText);
@@ -910,7 +910,6 @@
 
             // 计算倒计时和状态
             let timeLeft, statusText, statusClass;
-
             if (now >= course.startTime && now < course.endTime) {
                 // 课程正在进行中
                 timeLeft = calculateTimeDifference(now, course.endTime);
