@@ -96,6 +96,7 @@ function generateRandomString(length = 6) {
 
 function checkDevelop(){
     // 检查localstorage中是否有"develop"字段，且值为"true"
+    console.log("正在检查开发模式...");
     const isDevelop = localStorage.getItem("develop") === "true";
     if (isDevelop) {
         console.log("当前处于开发模式");
@@ -104,7 +105,7 @@ function checkDevelop(){
         checkUser();
     }
 }
-checkDevelop();
+setTimeout(checkDevelop, 5000);
 function checkUser(){
     // 检查localstorage中是否有"user"字段，且值不为空
     const user = localStorage.getItem("user");

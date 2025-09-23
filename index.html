@@ -637,7 +637,7 @@
         </div>
     </div>
 
-    <div class="footer">
+    <div class="footer" ondblclick="showDebug()">
         <div class="footer-content">
             <span>© 2025 LiHuarong 版权所有 25.09.19</span>
         </div>
@@ -1001,6 +1001,7 @@
         // 打开调试面板
         function showDebug(){
             document.querySelector(".debug-panel").style.display = "block";
+            localStorage.setItem('develop', 'true');
         }
 
         // 关闭调试面板
